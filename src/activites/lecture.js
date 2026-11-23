@@ -1,235 +1,209 @@
-// Lecture au prompteur : progression mot à mot ou par groupes de souffle.
-import { el, vider, remplir, ajouter, iconePixel, formaterDuree, fenetre } from '../ui.js';
-import { jetons } from '../lib/texte.js';
-import { bornesGroupes } from '../lib/activites-lecture.js';
+// Un seul requestAnimationFrame pilote le repère, l'effacement et le chronomètre.
+import { el, ajouter, formaterDuree } from '../ui.js';
+import { compterMots } from '../lib/texte.js';
+import { decouperCaracteres, mesurerLettres, positionLecture, GIF_LECTURE_DEFAUT } from '../lib/lecture-effacement.js';
 import { jouer } from '../sons.js';
 import { dire, taire } from '../voix.js';
 
-const VITESSES = [20, 30, 40, 50, 60, 70, 80, 90, 100, 120, 140];
 const TAILLES = [24, 28, 32, 38, 44];
 
 export function monterLecture(zone, { texte, parcours, finir }) {
-  const conseil = texte.activites?.lecture?.vitesse || parcours.reglages?.vitesse || 60;
-  let vitesse = VITESSES.reduce((a, b) => (Math.abs(b - conseil) < Math.abs(a - conseil) ? b : a));
+  const conseil = Number(texte.activites?.lecture?.vitesse || parcours.reglages?.vitesse || 60);
+  let vitesse = Math.max(10, Math.min(300, Number.isFinite(conseil) ? conseil : 60));
   let taille = 1;
-  let index = 0;
-  let enCours = false;
-  let minuterie = null;
-  let debut = 0;
+  let progression = 0;
+  let effacees = 0;
   let cumul = 0;
-  let horloge = null;
-  let modeLigne = false;
-  const groupes = bornesGroupes(texte.texte, texte.activites?.lecture?.groupes);
-  let parGroupes = Boolean(groupes);
-
-  // Texte découpé en mots cliquables
-  const mots = [];
-  const signes = [];
-  const papier = el('div', { class: 'papier prompteur', style: { '--taille': `${TAILLES[taille]}px` } },
-    jetons(texte.texte).map((paragraphe) => el('p', {},
-      paragraphe.map((j) => {
-        if (j.type === 'sep') { const sp = el('span', { class: 'sep' }, j.v); signes.push({ element: sp, avant: mots.length - 1 }); return sp; }
-        const span = el('span', { class: 'mot', onclick: () => { allerA(mots.indexOf(span)); } }, j.v);
-        mots.push(span);
-        return span;
-      }))));
-  let unites = parGroupes ? groupes : mots.map((_, i) => ({ debut: i, fin: i }));
-
-  const chrono = el('span', { class: 'chrono', 'aria-live': 'off' }, '0:00');
-  const affVitesse = el('span', { class: 'vitesse-valeur' });
-  const btnLire = el('button', { class: 'btn-px btn-principal', onclick: () => (enCours ? pause() : lancer()) });
-  const btnMots = el('button', { class: 'btn-px', onclick: () => changerMode(false) }, 'Mot à mot');
-  const btnGroupes = el('button', {
-    class: 'btn-px', disabled: !groupes,
-    title: groupes ? 'Avancer par groupes de sens' : 'Groupes de souffle à préparer dans le studio',
-    onclick: () => changerMode(true),
-  }, 'Groupes de souffle');
-  const consigne = el('p', { class: 'consigne' });
-
-  const barre = el('div', { class: 'commandes' },
-    btnLire,
-    el('button', { class: 'btn-px', onclick: () => { recommencer(); }, title: 'Recommencer' }, '↺ Début'),
-    el('div', { class: 'groupe-vitesse', role: 'group', 'aria-label': 'Vitesse' },
-      el('button', { class: 'btn-px btn-carre', 'aria-label': 'Moins vite', onclick: () => changerVitesse(-1) }, '−'),
-      el('span', { class: 'vitesse' }, affVitesse, el('small', {}, 'mots/min')),
-      el('button', { class: 'btn-px btn-carre', 'aria-label': 'Plus vite', onclick: () => changerVitesse(1) }, '+')),
-    el('div', { class: 'groupe-vitesse', role: 'group', 'aria-label': 'Taille du texte' },
-      el('button', { class: 'btn-px btn-carre', 'aria-label': 'Texte plus petit', onclick: () => changerTaille(-1) }, 'a'),
-      el('button', { class: 'btn-px btn-carre grand', 'aria-label': 'Texte plus grand', onclick: () => changerTaille(1) }, 'A')),
-    el('div', { class: 'mode-lecture', role: 'group', 'aria-label': 'Mode de lecture' }, btnMots, btnGroupes),
-    el('button', {
-      class: 'btn-px', 'aria-pressed': 'false',
-      onclick: (e) => { modeLigne = !modeLigne; e.currentTarget.setAttribute('aria-pressed', String(modeLigne)); papier.classList.toggle('mode-ligne', modeLigne); majLigne(); },
-    }, 'Ligne'),
-    el('button', { class: 'btn-px', onclick: ecouterModele }, iconePixel('son', { taille: 18, contour: 'currentColor', fond: 'currentColor' }), ' Écouter'),
-    chrono);
-
-  ajouter(zone, 
-    el('div', { class: 'activite-entete' },
-      el('h2', {}, texte.titre),
-      consigne),
-    barre,
-    papier,
-  );
+  let enCours = false;
+  let termine = false;
+  let detruit = false;
+  let animation = null;
+  let precedent = null;
+  let mesuresSales = true;
+  let mesures = [];
+  let ligneAffichee = -1;
+  const nbMots = compterMots(texte.texte);
+  const lettres = [];
+  const passage = el('div', { class: 'effacement-texte', 'aria-hidden': 'true' });
+  for (const caractere of decouperCaracteres(texte.texte)) {
+    if (/\s/u.test(caractere)) passage.append(document.createTextNode(caractere));
+    else {
+      const lettre = el('span', { class: 'effacement-lettre' }, caractere);
+      lettres.push(lettre);
+      passage.append(lettre);
+    }
+  }
+  const messageGif = el('p', { class: 'effacement-message', role: 'status' });
+  const personnage = el('img', {
+    class: 'effacement-personnage', src: texte.activites?.lecture?.gif || GIF_LECTURE_DEFAUT,
+    alt: '', 'aria-hidden': 'true', draggable: 'false', hidden: true,
+    onerror: () => {
+      if (personnage.getAttribute('src') !== GIF_LECTURE_DEFAUT) {
+        personnage.src = GIF_LECTURE_DEFAUT;
+        messageGif.textContent = 'Le GIF choisi est indisponible. Le personnage par défaut est utilisé.';
+      } else {
+        personnage.style.visibility = 'hidden';
+        messageGif.textContent = 'Le personnage est indisponible. Recharge la page pour le retrouver.';
+      }
+    },
+  });
+  const scene = el('div', { class: 'effacement-scene' }, passage, personnage);
+  const papier = el('div', {
+    class: 'papier lecture-effacement', style: { '--taille': `${TAILLES[taille]}px` },
+    role: 'region', 'aria-label': 'Texte de lecture', tabindex: '0',
+  }, el('span', { class: 'lecture-accessible' }, texte.texte), scene);
+  const chrono = el('span', { class: 'chrono', 'aria-label': 'Temps de lecture', 'aria-live': 'off' }, '0:00');
+  const statut = el('p', { class: 'effacement-statut', role: 'status' }, 'Tout le texte est visible. Prêt à lire ?');
+  const boutonLire = el('button', { class: 'btn-px btn-principal', onclick: () => enCours ? pause() : lancer() }, 'Démarrer');
+  const entreeVitesse = el('input', {
+    class: 'effacement-vitesse', type: 'range', min: 10, max: 300, step: 1,
+    value: vitesse, 'aria-label': 'Vitesse en mots par minute',
+    oninput: (e) => { vitesse = Number(e.target.value); majVitesse(); },
+  });
+  const valeurVitesse = el('output', { class: 'vitesse' });
+  const autreActivite = el('button', { class: 'btn-px', hidden: true, onclick: finir }, 'Autre activité');
+  const boutonPetit = el('button', { class: 'btn-px btn-carre', 'aria-label': 'Texte plus petit', onclick: () => changerTaille(-1) }, 'a');
+  const boutonGrand = el('button', { class: 'btn-px btn-carre grand', 'aria-label': 'Texte plus grand', onclick: () => changerTaille(1) }, 'A');
+  ajouter(zone,
+    el('div', { class: 'activite-entete' }, el('h2', {}, texte.titre),
+      el('p', { class: 'consigne' }, 'Lecture avec effacement'),
+      el('p', { class: 'consigne-dir' }, 'Lis avant le passage du personnage : les lettres disparaissent derrière son bord avant.')),
+    el('div', { class: 'commandes' }, boutonLire,
+      el('button', { class: 'btn-px', onclick: reafficher }, 'Tout réafficher'),
+      el('label', { class: 'groupe-vitesse effacement-reglage' }, 'Vitesse', entreeVitesse, valeurVitesse),
+      el('div', { class: 'groupe-vitesse', role: 'group', 'aria-label': 'Taille du texte' }, boutonPetit, boutonGrand),
+      el('button', { class: 'btn-px', onclick: () => { pause(); dire(texte.texte, { vitesse: 0.85 }); } }, 'Écouter'), chrono),
+    papier, statut, messageGif, autreActivite,
+    el('p', { class: 'effacement-source' }, 'Personnage par défaut : ',
+      el('a', { href: 'https://tenor.com/view/street-fighter-ryu-gif-21021314', target: '_blank', rel: 'noopener noreferrer' }, 'Street Fighter · Tenor')));
   majVitesse();
-  majMode();
-  majBouton();
-  majMots();
 
-  function dureeMot(i) {
-    const base = 60000 / vitesse;
-    const m = mots[i].textContent;
-    let d = base * (0.75 + Math.min(m.length, 12) * 0.05);
-    const suite = mots[i].nextElementSibling?.classList.contains('sep') ? mots[i].nextElementSibling.textContent : '';
-    if (/[.!?…]/.test(suite)) d += base * 0.9;
-    else if (/[,;:]/.test(suite)) d += base * 0.4;
-    return d;
+  function majVitesse() {
+    valeurVitesse.textContent = `${vitesse} mots/min`;
+    entreeVitesse.setAttribute('aria-valuetext', `${vitesse} mots par minute`);
   }
 
-  function dureeUnite(i) {
-    const { debut: premier, fin: dernier } = unites[i];
-    let duree = 0;
-    for (let mot = premier; mot <= dernier; mot++) duree += dureeMot(mot);
-    return duree;
+  function programmer() {
+    if (!detruit && animation === null) animation = requestAnimationFrame(animer);
+  }
+
+  function invalider() { mesuresSales = true; programmer(); }
+
+  function animer(maintenant) {
+    animation = null;
+    if (detruit) return;
+    if (mesuresSales) {
+      // Coordonnées dans la scène : elles restent valables pendant le défilement.
+      const origine = scene.getBoundingClientRect();
+      mesures = mesurerLettres(lettres.map((lettre) => lettre.getBoundingClientRect()), origine);
+      mesuresSales = false;
+      ligneAffichee = -1;
+    }
+    if (enCours && precedent !== null) {
+      const ecoule = Math.max(0, maintenant - precedent);
+      cumul += ecoule;
+      // La durée totale vaut nbMots / vitesse, quelle que soit la mise en page.
+      progression = Math.min(lettres.length, progression + ecoule * vitesse * lettres.length / (60000 * Math.max(1, nbMots)));
+    }
+    precedent = enCours ? maintenant : null;
+    dessiner();
+    if (enCours && progression >= lettres.length) {
+      enCours = false;
+      termine = true;
+      precedent = null;
+      boutonLire.textContent = 'Démarrer';
+      autreActivite.hidden = false;
+      statut.textContent = `Texte terminé ! Tu as lu ${nbMots} mots en ${formaterDuree(cumul)}.`;
+      jouer('victoire');
+    }
+    if (enCours) programmer();
+  }
+
+  function dessiner() {
+    const position = positionLecture(mesures, progression);
+    if (!position) { boutonLire.disabled = true; return; }
+    boutonLire.disabled = false;
+    // Aucun retrait du DOM : les lettres gardent toutes leur place.
+    while (effacees < position.effacees) lettres[effacees++].style.visibility = 'hidden';
+    personnage.hidden = false;
+    personnage.style.left = `${position.x}px`;
+    personnage.style.top = `${position.y}px`;
+    personnage.style.height = `${position.hauteur}px`;
+    chrono.textContent = formaterDuree(cumul);
+    if (ligneAffichee !== position.ligne) {
+      ligneAffichee = position.ligne;
+      const haut = position.y - position.hauteur / 2;
+      const bas = position.y + position.hauteur / 2;
+      if (haut < papier.scrollTop || bas > papier.scrollTop + papier.clientHeight) {
+        papier.scrollTop = Math.max(0, haut - papier.clientHeight * 0.25);
+      }
+      // Sur petit écran, le papier peut lui-même être coupé par la vue défilante.
+      // Le repère doit rester visible dans tous ses conteneurs, y compris celui-ci.
+      personnage.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'auto' });
+    }
   }
 
   function lancer() {
     taire();
-    if (index >= unites.length) recommencer();
+    if (!lettres.length) return;
+    if (termine) reafficher();
     enCours = true;
-    debut = performance.now();
-    horloge = setInterval(majChrono, 250);
-    jouer('choisir');
-    majBouton();
-    avancer(true);
-  }
-
-  function avancer(premier = false) {
-    if (!enCours) return;
-    if (!premier) index++;
-    majMots();
-    if (index >= unites.length) return terminer();
-    minuterie = setTimeout(() => avancer(), dureeUnite(index));
+    precedent = performance.now();
+    boutonLire.textContent = 'Pause';
+    statut.textContent = 'Lecture en cours. Lis le texte avant qu’il ne s’efface.';
+    programmer();
   }
 
   function pause() {
     if (!enCours) return;
     enCours = false;
-    clearTimeout(minuterie);
-    clearInterval(horloge);
-    cumul += performance.now() - debut;
-    majChrono();
-    majBouton();
+    precedent = null;
+    if (animation !== null) cancelAnimationFrame(animation);
+    animation = null;
+    boutonLire.textContent = 'Reprendre';
+    statut.textContent = 'Lecture en pause.';
   }
 
-  function recommencer() {
-    pause();
-    index = 0;
-    cumul = 0;
-    majChrono();
-    majMots();
-    papier.scrollTop = 0;
-  }
-
-  function allerA(i) {
-    if (i < 0) return;
-    const reprendre = enCours;
-    pause();
-    index = unites.findIndex((u) => i >= u.debut && i <= u.fin);
-    if (index < 0) index = 0;
-    majMots();
-    if (reprendre) lancer();
-  }
-
-  function terminer() {
-    enCours = false;
-    clearInterval(horloge);
-    cumul += performance.now() - debut;
-    majChrono();
-    majBouton();
-    jouer('victoire');
-    const { fermer } = fenetre(el('div', { class: 'bravo' },
-      iconePixel('etoile', { taille: 72, contour: '#1b1626', fond: '#ffd23f' }),
-      el('h2', {}, 'Texte terminé !'),
-      el('p', {}, `Tu as lu ${mots.length} mots en ${formaterDuree(cumul)}.`),
-      el('div', { class: 'boutons' },
-        el('button', { class: 'btn-px', onclick: () => { fermer(); recommencer(); } }, 'Relire'),
-        el('button', { class: 'btn-px btn-principal', onclick: () => { fermer(); finir(); } }, 'Autre activité'))));
-  }
-
-  function majMots() {
-    const premier = unites[index]?.debut ?? mots.length;
-    const dernier = unites[index]?.fin ?? -1;
-    mots.forEach((m, i) => {
-      m.classList.toggle('lu', i < premier);
-      m.classList.toggle('courant', i >= premier && i <= dernier);
-    });
-    signes.forEach(({ element, avant }) => element.classList.toggle('courant', avant >= premier && avant < dernier));
-    const courant = mots[premier];
-    if (courant) {
-      const haut = courant.offsetTop - papier.clientHeight * 0.35;
-      papier.scrollTo({ top: Math.max(0, haut), behavior: 'smooth' });
-    }
-    majLigne();
-  }
-
-  function majLigne() {
-    const tous = [...mots, ...signes.map((s) => s.element)];
-    if (!modeLigne) { tous.forEach((m) => m.classList.remove('meme-ligne')); return; }
-    const ref = mots[Math.min(unites[index]?.debut ?? mots.length - 1, mots.length - 1)];
-    const y = ref ? ref.offsetTop : -1;
-    tous.forEach((m) => m.classList.toggle('meme-ligne', Math.abs(m.offsetTop - y) < 4));
-  }
-
-  function changerMode(avecGroupes) {
-    if (avecGroupes && !groupes) return;
-    const position = unites[Math.min(index, unites.length - 1)]?.debut ?? 0;
-    pause();
-    parGroupes = avecGroupes;
-    unites = parGroupes ? groupes : mots.map((_, i) => ({ debut: i, fin: i }));
-    index = Math.max(0, unites.findIndex((u) => position >= u.debut && position <= u.fin));
-    majMode();
-    majMots();
-    majBouton();
-  }
-
-  function majMode() {
-    btnMots.setAttribute('aria-pressed', String(!parGroupes));
-    btnGroupes.setAttribute('aria-pressed', String(parGroupes));
-    consigne.textContent = parGroupes
-      ? 'Appuie sur Lire, puis lis tout le groupe qui s’allume. Touche un mot pour repartir de son groupe.'
-      : 'Appuie sur Lire, puis lis le mot qui s’allume. Touche un mot pour repartir de là.';
-  }
-
-  function changerVitesse(d) {
-    const i = Math.min(VITESSES.length - 1, Math.max(0, VITESSES.indexOf(vitesse) + d));
-    vitesse = VITESSES[i];
-    jouer('deplacer');
-    majVitesse();
-  }
-
-  function changerTaille(d) {
-    taille = Math.min(TAILLES.length - 1, Math.max(0, taille + d));
-    papier.style.setProperty('--taille', `${TAILLES[taille]}px`);
-    requestAnimationFrame(majMots);
-  }
-
-  function ecouterModele() {
-    pause();
-    dire(texte.texte, { vitesse: 0.85 });
-  }
-
-  function majVitesse() { affVitesse.textContent = String(vitesse); }
-  function majChrono() { chrono.textContent = formaterDuree(cumul + (enCours ? performance.now() - debut : 0)); }
-  function majBouton() {
-    remplir(btnLire, enCours ? '❚❚ Pause' : (index > 0 && index < unites.length ? '▶ Reprendre' : '▶ Lire'));
-  }
-
-  const surRedim = () => majMots();
-  window.addEventListener('resize', surRedim);
-  return () => {
+  function reafficher() {
     pause();
     taire();
-    window.removeEventListener('resize', surRedim);
+    progression = 0;
+    effacees = 0;
+    cumul = 0;
+    termine = false;
+    for (const lettre of lettres) lettre.style.visibility = '';
+    boutonLire.textContent = 'Démarrer';
+    chrono.textContent = '0:00';
+    autreActivite.hidden = true;
+    statut.textContent = 'Tout le texte est visible. Prêt à lire ?';
+    papier.scrollTop = 0;
+    ligneAffichee = -1;
+    invalider();
+  }
+
+  function changerTaille(delta) {
+    taille = Math.max(0, Math.min(TAILLES.length - 1, taille + delta));
+    papier.style.setProperty('--taille', `${TAILLES[taille]}px`);
+    boutonPetit.disabled = taille === 0;
+    boutonGrand.disabled = taille === TAILLES.length - 1;
+    invalider();
+  }
+
+  const surVisibilite = () => { if (document.hidden) pause(); };
+  const observateur = typeof ResizeObserver === 'function' ? new ResizeObserver(invalider) : null;
+  observateur?.observe(passage);
+  window.addEventListener('resize', invalider);
+  document.addEventListener('visibilitychange', surVisibilite);
+  document.fonts?.addEventListener?.('loadingdone', invalider);
+  document.fonts?.ready.then(() => { if (!detruit) invalider(); });
+  programmer();
+  return () => {
+    detruit = true;
+    if (animation !== null) cancelAnimationFrame(animation);
+    observateur?.disconnect();
+    window.removeEventListener('resize', invalider);
+    document.removeEventListener('visibilitychange', surVisibilite);
+    document.fonts?.removeEventListener?.('loadingdone', invalider);
+    taire();
   };
 }

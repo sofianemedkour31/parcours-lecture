@@ -1,7 +1,7 @@
 // Règles communes au studio et à la publication : un texte validé doit être jouable.
 import { genererGrille } from './grille.js';
 import { figureDansTexte, formeDictee, formeGrille, propre } from './texte.js';
-import { bornesGroupes, erreursMaze, erreursMazePhrases } from './activites-lecture.js';
+import { erreursMaze, erreursMazePhrases } from './activites-lecture.js';
 
 export function erreursTexte(t, parcours) {
   const erreurs = [];
@@ -10,10 +10,6 @@ export function erreursTexte(t, parcours) {
 
   const a = t?.activites || {};
   const texte = String(t?.texte || '');
-  if (a.lecture?.actif !== false && (a.lecture?.groupesDemandes || a.lecture?.groupes?.length)
-    && !bornesGroupes(texte, a.lecture.groupes)) {
-    erreurs.push('des groupes de souffle qui couvrent tout le texte dans l’ordre');
-  }
   if (a.dictee?.actif !== false) {
     const mots = a.dictee?.mots;
     if (!Array.isArray(mots) || mots.length < 2) erreurs.push('au moins 2 mots de dictée');

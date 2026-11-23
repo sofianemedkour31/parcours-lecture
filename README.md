@@ -4,7 +4,7 @@ Application de lecture au look de console rétro. Elle propose 5 parcours et 5 a
 
 | Activité | Ce que fait l'élève |
 |---|---|
-| **Lire** | Lecture au prompteur : progression mot à mot ou par groupes de souffle préparés par Albert. Vitesse réglable, mode « ligne », modèle lu à voix haute, chronomètre. |
+| **Lire** | Lecture avec effacement : tout le texte est visible au départ, puis un personnage en GIF transparent avance et efface les lettres derrière son bord avant. Vitesse réglable de 10 à 300 mots/min, taille du texte, pause/reprise, réaffichage, modèle lu à voix haute et chronomètre. |
 | **Dictée** | Il écoute un mot (normalement, lentement ou dans une phrase), puis l'écrit. Au 1er essai faux, il voit les lettres bien placées. Au 2e, le mot est montré et il le recopie. |
 | **Comprendre** | Questions à 3 choix, lues à voix haute sur demande. Après une erreur, il reçoit un indice et peut relire le texte avec le passage utile surligné. |
 | **Mots mêlés** | Grille générée à partir des mots choisis. Il glisse le doigt sur un mot, ou touche la première puis la dernière lettre. Un mode agrandi permet de zoomer, avec la liste des mots toujours affichée. |
@@ -13,11 +13,19 @@ Application de lecture au look de console rétro. Elle propose 5 parcours et 5 a
 Navigation : parcours → texte → activité. Le bouton **Retour**, la touche Échap et le bouton retour d'Android remontent d'un niveau.
 Aucune donnée élève n'est enregistrée.
 
+### Lecture avec effacement
+
+**Démarrer**, **Pause** et **Reprendre** pilotent la lecture. **Tout réafficher** arrête la lecture, restaure toutes les lettres et remet le personnage et le chronomètre au départ. Changer la vitesse prend effet pendant la lecture. Changer la taille du texte ou la largeur de l'écran conserve la progression.
+
+Chaque caractère est mesuré à l'écran. Le personnage suit les lignes réellement affichées et saute directement au début de la suivante. Son bord droit franchit chaque lettre avant de la masquer par `visibility: hidden`, sans modifier la mise en page. Son image reste derrière le texte encore visible. Une seule boucle `requestAnimationFrame` déplace le personnage, masque les lettres et met à jour le chronomètre. La vitesse en mots/min règle la durée totale du passage, avec une progression régulière en caractères. La lecture se met en pause si l'onglet est masqué.
+
+Le texte se remplace dans le champ **Texte** du studio. La carte **Lecture avec effacement** permet de choisir la vitesse et de remplacer le personnage par l'adresse directe d'un GIF transparent (pas un code d'intégration Tenor). Un champ vide utilise le [GIF Street Fighter fourni](https://tenor.com/view/street-fighter-ryu-gif-21021314), inclus localement dans `public/personnages/street-fighter-ryu.gif`. Pour ajouter un autre fichier au projet, le placer dans `public/personnages/` et saisir son chemin, par exemple `/personnages/mon-personnage.gif`. Le choix est conservé lors d'une nouvelle préparation avec Albert et dans le contenu exporté ou publié.
+
 ## Studio enseignant : `/#/studio`
 
 1. Entrez le **code studio** (variable `STUDIO_CODE`).
 2. Choisissez un parcours et un texte déjà présent. Le titre et le passage sont prêts ; vous pouvez aussi ajouter vos propres textes avec **+ Texte**.
-3. Cliquez sur **Préparer les activités avec Albert**. Mistral Small choisit les mots de dictée, les mots mêlés, la vitesse et les groupes de souffle ; Gemma rédige les questions de compréhension et les distracteurs MAZE. Les deux appels sont effectués en parallèle, puis l'application vérifie et réunit leurs réponses. Un mot absent du texte est retiré et signalé.
+3. Cliquez sur **Préparer les activités avec Albert**. Mistral Small choisit les mots de dictée, les mots mêlés et la vitesse ; Gemma rédige les questions de compréhension et les distracteurs MAZE. Les deux appels sont effectués en parallèle, puis l'application vérifie et réunit leurs réponses. Un mot absent du texte est retiré et signalé.
 4. Relisez et corrigez dans les cartes. Vous pouvez aussi désactiver une activité.
 5. Cliquez sur **Valider ce texte**. Le studio vérifie les réponses et la grille ; toute modification ultérieure du texte ou de ses activités le repasse en brouillon.
 6. Cliquez sur **Publier pour les élèves**. Seuls les textes validés deviennent visibles dans le mode élève. Si la publication n'est pas configurée, utilisez **Exporter le fichier** (voir plus bas).
@@ -89,7 +97,7 @@ src/lib/                 traitement du texte, génération de la grille
     "textes": [{
       "id": "…", "titre": "…", "texte": "…", "valide": true,
       "activites": {
-        "lecture": { "actif": true, "vitesse": 45, "groupes": ["Le matin,", "Pilou dort", "sur le lit."] },
+        "lecture": { "actif": true, "vitesse": 45, "gif": "/personnages/street-fighter-ryu.gif" },
         "dictee": { "actif": true, "mots": [{ "mot": "chat", "phrase": "Léo a un petit chat gris." }] },
         "comprehension": { "actif": true, "questions": [{ "question": "…", "choix": ["juste", "faux", "faux"], "bonne": 0, "indice": "…", "extrait": "…" }] },
         "motsMeles": { "actif": true, "mots": ["chat", "pelote"], "directions": "simple" },

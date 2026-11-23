@@ -82,11 +82,13 @@ test('l’API conserve les brouillons pour les prochains passages dans le studio
   };
   try {
     const contenu = copier();
+    contenu.parcours[0].textes[0].activites.lecture.gif = '/personnages/autre.gif';
     contenu.parcours[0].textes.push({ id: 'brouillon', titre: 'À préparer', texte: 'Un texte qui attend ses activités.', valide: false, activites: {} });
     const res = reponse();
     await publier({ method: 'POST', headers: { 'x-studio-code': 'code-test' }, body: { contenu } }, res);
     assert.equal(res.statusCode, 200);
     assert.deepEqual(fichier.parcours[0].textes.map((t) => t.id), ['exemple-pilou', 'brouillon']);
+    assert.equal(fichier.parcours[0].textes[0].activites.lecture.gif, '/personnages/autre.gif');
   } finally {
     globalThis.fetch = originalFetch;
     for (const [cle, nom] of Object.entries({ code: 'STUDIO_CODE', token: 'GITHUB_TOKEN', repo: 'GITHUB_REPO' })) {

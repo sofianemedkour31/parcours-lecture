@@ -18,7 +18,7 @@ export const COULEURS = {
 };
 
 export const ACTIVITES = [
-  { cle: 'lecture', nom: 'Lire', aide: 'Lis le texte avec le prompteur.' },
+  { cle: 'lecture', nom: 'Lire', aide: 'Lis avant que les lettres ne s’effacent.' },
   { cle: 'dictee', nom: 'Dictée', aide: 'Écoute les mots et écris-les.' },
   { cle: 'comprehension', nom: 'Comprendre', aide: 'Réponds aux questions sur le texte.' },
   { cle: 'motsMeles', nom: 'Mots mêlés', aide: 'Retrouve les mots cachés dans la grille.' },

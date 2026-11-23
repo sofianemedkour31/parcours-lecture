@@ -229,14 +229,24 @@ button:disabled { cursor: not-allowed; }
   box-shadow: var(--bord), 0 10px 0 0 rgba(0,0,0,.35);
 }
 .papier p { margin: 0 0 .6em; }
-.prompteur { max-height: max(260px, calc(100dvh - 400px)); overflow: auto; scroll-behavior: smooth; }
-.prompteur .mot { cursor: pointer; padding: 0 .08em; border-radius: 3px; transition: background-color .12s, color .12s; }
-.prompteur .mot.lu { color: #8b8270; }
-.prompteur .mot.courant { background: var(--p-fond); color: #0f1210; box-shadow: 0 0 0 .12em var(--p-fond), 0 .2em 0 .1em var(--trait); }
-.prompteur .sep.courant { background: var(--p-fond); }
-.prompteur.mode-ligne :is(.mot, .sep):not(.meme-ligne) { opacity: .18; }
-.mode-lecture { display: inline-flex; flex-wrap: wrap; gap: 4px; }
-.mode-lecture .btn-px[aria-pressed="true"] { background: var(--p-fond); color: var(--encre); }
+.papier.lecture-effacement { padding: 0; max-height: max(260px, calc(100dvh - 390px)); overflow: auto; scroll-behavior: auto; }
+.effacement-scene { position: relative; padding: 22px 24px 26px 56px; }
+.effacement-texte { white-space: pre-wrap; overflow-wrap: anywhere; font-variant-ligatures: none; }
+.effacement-personnage {
+  position: absolute; width: 48px; max-width: none;
+  object-fit: contain; object-position: right center;
+  transform: translate(-100%, -50%); pointer-events: none; user-select: none;
+  /* Pas de transition : chaque changement de ligne doit être instantané. */
+}
+.effacement-reglage { flex-wrap: wrap; gap: 8px; font-family: var(--console); font-size: 22px; }
+.effacement-vitesse { width: clamp(90px, 16vw, 160px); accent-color: var(--p-fond); }
+.effacement-reglage .vitesse { font-family: var(--console); font-size: 22px; min-width: 108px; }
+.effacement-statut { min-height: 1.5em; margin: 18px 4px 8px; font-size: 19px; }
+.effacement-message { color: #ffd1c2; font-size: 17px; }
+.effacement-message:empty { display: none; }
+.effacement-source { font-size: 15px; color: var(--texte-doux); }
+.effacement-source a { color: inherit; }
+.lecture-accessible { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: pre-wrap; }
 .papier-fenetre { max-height: 62vh; overflow: auto; font-size: 26px; }
 mark { background: #ffe27a; color: inherit; box-shadow: 0 0 0 3px #ffe27a; }
 

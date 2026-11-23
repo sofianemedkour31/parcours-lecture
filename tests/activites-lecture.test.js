@@ -64,7 +64,7 @@ test('un ancien texte validé sans MAZE reste publiable', () => {
   assert.deepEqual(erreursTexte(ancien, {}), []);
 });
 
-test('un nouveau texte ne peut pas être validé avec des groupes ou choix MAZE incomplets', () => {
+test('les anciens groupes ne bloquent plus l’effacement, les choix MAZE restent validés', () => {
   const groupes = ['Le matin,', 'Pilou dort', 'sur le lit.', 'Puis le petit chat', 'regarde les oiseaux', 'dans le jardin.'];
   const trous = ciblesMaze(texte).map(({ index, mot }) => ({ index, choix: [mot, 'dragon', 'bateau'], bonne: 0 }));
   const t = { titre: 'Pilou', texte, activites: {
@@ -72,7 +72,7 @@ test('un nouveau texte ne peut pas être validé avec des groupes ou choix MAZE 
     dictee: { actif: false }, comprehension: { actif: false }, motsMeles: { actif: false },
     maze: { actif: true, trous },
   } };
-  assert.match(erreursTexte(t, {}).join(' '), /groupes de souffle/);
+  assert.deepEqual(erreursTexte(t, {}), []);
   t.activites.lecture.groupes = groupes;
   assert.deepEqual(erreursTexte(t, {}), []);
   t.activites.maze.trous[0].choix[1] = '';

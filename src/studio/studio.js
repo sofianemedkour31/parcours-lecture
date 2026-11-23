@@ -3,7 +3,8 @@ import { el, vider, remplir } from '../ui.js';
 import { COULEURS, CLE_BROUILLON, CLE_APERCU, chargerPublie, lireBrouillon, fusionnerCorpus, copierJson } from '../donnees.js';
 import { figureDansTexte, propre, compterMots, formeGrille } from '../lib/texte.js';
 import { genererGrille } from '../lib/grille.js';
-import { bornesGroupes, ciblesMaze, erreursMaze, erreursMazePhrases } from '../lib/activites-lecture.js';
+import { ciblesMaze, erreursMaze, erreursMazePhrases } from '../lib/activites-lecture.js';
+import { GIF_LECTURE_DEFAUT } from '../lib/lecture-effacement.js';
 import { erreursTexte } from '../lib/validation.js';
 import { dire } from '../voix.js';
 
@@ -228,11 +229,14 @@ export async function monterStudio(racine) {
           el('ul', {}, t._alertes.map((x) => el('li', {}, x))),
           el('button', { class: 'st-lien', onclick: () => { delete t._alertes; sauver(); majEditeur(); } }, 'Masquer')) : null),
 
-      carte('lecture', 'Lecture au prompteur', a.lecture,
+      carte('lecture', 'Lecture avec effacement', a.lecture,
         el('label', { class: 'st-champ-court' }, 'Vitesse conseillée (mots/min)',
-          el('input', { type: 'number', min: 20, max: 140, step: 5, value: a.lecture.vitesse || parcoursCourant().reglages.vitesse, onchange: (e) => { a.lecture.vitesse = Number(e.target.value); sauver(); } })),
+          el('input', { type: 'number', min: 10, max: 300, step: 1, value: a.lecture.vitesse || parcoursCourant().reglages.vitesse, onchange: (e) => { a.lecture.vitesse = Math.max(10, Math.min(300, Number(e.target.value) || 60)); sauver(); } })),
         el('p', { class: 'st-aide' }, 'L\'élève peut ensuite ralentir ou accélérer lui-même.'),
-        editeurGroupes(t)),
+        el('label', { class: 'st-champ' }, 'GIF du personnage (adresse directe du fichier)',
+          el('input', { type: 'text', value: a.lecture.gif || '', placeholder: GIF_LECTURE_DEFAUT,
+            onchange: (e) => { a.lecture.gif = e.target.value.trim(); sauver(); } })),
+        el('p', { class: 'st-aide' }, 'Utilisez un GIF transparent. Laissez ce champ vide pour Street Fighter. Le texte à lire se remplace dans le champ Texte ci-dessus.')),
 
       carte('dictee', `Dictée de mots (${a.dictee.mots.length})`, a.dictee, editeurDictee(t)),
       carte('comprehension', `Compréhension (${a.comprehension.questions.length} questions)`, a.comprehension, editeurQuestions(t)),
@@ -342,23 +346,6 @@ export async function monterStudio(racine) {
       apercuGrille);
   }
 
-  function editeurGroupes(t) {
-    const groupes = t.activites.lecture.groupes;
-    return el('label', { class: 'st-champ st-groupes' },
-      'Groupes de souffle (un groupe par ligne)',
-      el('textarea', {
-        rows: 6,
-        placeholder: 'Le matin,\nPilou dort\nsur le lit.',
-        onchange: (e) => {
-          t.activites.lecture.groupes = e.target.value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-          sauver(); majEditeur();
-        },
-      }, groupes.join('\n')),
-      (t.activites.lecture.groupesDemandes || groupes.length) && !bornesGroupes(t.texte, groupes)
-        ? el('em', { class: 'st-warn' }, 'Les groupes doivent reprendre tous les mots du texte, une seule fois et dans le même ordre.') : null,
-      el('small', {}, 'Albert propose le découpage. Le prompteur avance ensuite par groupe ; le mode mot à mot reste disponible.'));
-  }
-
   function editeurMaze(t) {
     const maze = t.activites.maze;
     if (maze.mode === 'phrases') return editeurMazePhrases(t);
@@ -422,6 +409,8 @@ export async function monterStudio(racine) {
   function appliquer(t, resultat) {
     const anciens = t.activites;
     t.activites = resultat.activites;
+    // Une nouvelle préparation conserve le personnage choisi par l'enseignant.
+    if (anciens?.lecture?.gif) t.activites.lecture.gif = anciens.lecture.gif;
     // Conserve les choix d'activation de l'enseignant.
     for (const k of Object.keys(t.activites)) {
       if (k === 'maze' && !anciens?.maze?.trous?.length && !anciens?.maze?.phrases?.length) continue;
