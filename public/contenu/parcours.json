@@ -3697,226 +3697,30 @@
           "id": "p2-texte-02",
           "titre": "L'intrépide soldat de plomb (2)",
           "texte": "Un petit garçon avait reçu en cadeau pour son anniversaire, des soldats de plomb. Il s'amusait à les ranger sur la table. Tous les soldats se ressemblaient parfaitement, à l'exception d'un seul, qui n'avait qu'une jambe, ayant été fondu le dernier. Il ne restait pas assez de plomb. Cependant il se tenait aussi ferme sur cette jambe que les autres sur deux. C'est à lui qu'arriva une histoire extraordinaire.",
-          "valide": true,
+          "valide": false,
           "activites": {
             "lecture": {
               "actif": true,
-              "vitesse": 60,
-              "groupes": [
-                "Un petit garçon avait reçu",
-                "en cadeau",
-                "pour son anniversaire,",
-                "des soldats de plomb.",
-                "Il s'amusait à les ranger",
-                "sur la table.",
-                "Tous les soldats",
-                "se ressemblaient parfaitement,",
-                "à l'exception d'un seul,",
-                "qui n'avait qu'une jambe,",
-                "ayant été fondu le dernier.",
-                "Il ne restait pas assez de plomb.",
-                "Cependant il se tenait",
-                "aussi ferme sur cette jambe",
-                "que les autres sur deux.",
-                "C'est à lui qu'arriva une histoire extraordinaire."
-              ],
-              "groupesDemandes": true
+              "vitesse": null,
+              "groupes": [],
+              "groupesDemandes": false
             },
             "dictee": {
               "actif": true,
-              "mots": [
-                {
-                  "mot": "un petit garçon",
-                  "phrase": "Un petit garçon avait reçu en cadeau."
-                },
-                {
-                  "mot": "des soldats",
-                  "phrase": "Un petit garçon avait reçu en cadeau pour son anniversaire, des soldats de plomb."
-                },
-                {
-                  "mot": "la table",
-                  "phrase": "Il s'amusait à les ranger sur la table."
-                },
-                {
-                  "mot": "se ressemblaient",
-                  "phrase": "Tous les soldats se ressemblaient parfaitement."
-                },
-                {
-                  "mot": "un seul",
-                  "phrase": "à l'exception d'un seul, qui n'avait qu'une jambe."
-                },
-                {
-                  "mot": "qu'une jambe",
-                  "phrase": "à l'exception d'un seul, qui n'avait qu'une jambe."
-                },
-                {
-                  "mot": "Cependant",
-                  "phrase": "Cependant il se tenait aussi ferme sur cette jambe."
-                },
-                {
-                  "mot": "ferme",
-                  "phrase": "Cependant il se tenait aussi ferme sur cette jambe."
-                }
-              ]
+              "mots": []
             },
             "comprehension": {
               "actif": true,
-              "questions": [
-                {
-                  "question": "Qu'est-ce que le petit garçon a reçu pour son anniversaire ?",
-                  "indice": "Regarde le début du texte.",
-                  "extrait": "Un petit garçon avait reçu en cadeau pour son anniversaire, des soldats de plomb.",
-                  "bonne": 0,
-                  "choix": [
-                    "des soldats de plomb",
-                    "un grand bateau",
-                    "des billes colorées"
-                  ]
-                },
-                {
-                  "question": "Où le garçon range-t-il ses jouets ?",
-                  "indice": "Relis la deuxième phrase.",
-                  "extrait": "Il s'amusait à les ranger sur la table.",
-                  "bonne": 0,
-                  "choix": [
-                    "sur la table",
-                    "dans une boîte",
-                    "sur son lit"
-                  ]
-                },
-                {
-                  "question": "Pourquoi un soldat n'a-t-il qu'une seule jambe ?",
-                  "indice": "Cherche la phrase après le mot 'dernier'.",
-                  "extrait": "Il ne restait pas assez de plomb.",
-                  "bonne": 0,
-                  "choix": [
-                    "il n'y avait plus assez de plomb",
-                    "il est tombé de la table",
-                    "le garçon l'a cassé"
-                  ]
-                },
-                {
-                  "question": "Comment se tient le soldat à une jambe ?",
-                  "indice": "Relis le passage sur la jambe et le mot 'ferme'.",
-                  "extrait": "Cependant il se tenait aussi ferme sur cette jambe que les autres sur deux.",
-                  "bonne": 0,
-                  "choix": [
-                    "très solidement",
-                    "il tombe souvent",
-                    "il bouge beaucoup"
-                  ]
-                },
-                {
-                  "question": "Que signifie le mot 'extraordinaire' dans le texte ?",
-                  "indice": "Pense à quelque chose qui sort de l'ordinaire.",
-                  "extrait": "C'est à lui qu'arriva une histoire extraordinaire.",
-                  "bonne": 0,
-                  "choix": [
-                    "très étonnant",
-                    "très triste",
-                    "très court"
-                  ]
-                }
-              ]
+              "questions": []
             },
             "motsMeles": {
               "actif": true,
-              "mots": [
-                "garçon",
-                "cadeau",
-                "soldats",
-                "table",
-                "jambe",
-                "tenait",
-                "ferme"
-              ],
-              "directions": "simple"
+              "mots": [],
+              "directions": null
             },
             "maze": {
               "actif": true,
-              "trous": [
-                {
-                  "index": 6,
-                  "bonne": 0,
-                  "choix": [
-                    "cadeau",
-                    "travail",
-                    "voyage"
-                  ]
-                },
-                {
-                  "index": 13,
-                  "bonne": 0,
-                  "choix": [
-                    "plomb",
-                    "papier",
-                    "sucre"
-                  ]
-                },
-                {
-                  "index": 21,
-                  "bonne": 0,
-                  "choix": [
-                    "table",
-                    "porte",
-                    "fenêtre"
-                  ]
-                },
-                {
-                  "index": 27,
-                  "bonne": 0,
-                  "choix": [
-                    "parfaitement",
-                    "lentement",
-                    "différemment"
-                  ]
-                },
-                {
-                  "index": 35,
-                  "bonne": 0,
-                  "choix": [
-                    "jambe",
-                    "main",
-                    "tête"
-                  ]
-                },
-                {
-                  "index": 40,
-                  "bonne": 0,
-                  "choix": [
-                    "dernier",
-                    "premier",
-                    "milieu"
-                  ]
-                },
-                {
-                  "index": 48,
-                  "bonne": 0,
-                  "choix": [
-                    "Cependant",
-                    "Parfois",
-                    "Demain"
-                  ]
-                },
-                {
-                  "index": 56,
-                  "bonne": 0,
-                  "choix": [
-                    "jambe",
-                    "table",
-                    "main"
-                  ]
-                },
-                {
-                  "index": 61,
-                  "bonne": 0,
-                  "choix": [
-                    "deux",
-                    "dix",
-                    "quatre"
-                  ]
-                }
-              ]
+              "trous": []
             }
           }
         },
@@ -4623,30 +4427,269 @@
           "id": "p3-texte-02",
           "titre": "La petite Fille aux allumettes",
           "texte": "Il faisait effroyablement froid ; il neigeait depuis le matin ; il faisait déjà sombre ; le soir approchait, le soir du dernier jour de l'année. Au milieu des rafales, par ce froid glacial, une pauvre petite fille marchait dans la rue : elle n'avait rien sur la tête, elle était pieds nus. Lorsqu'elle était sortie de chez elle le matin, elle avait eu de vieilles pantoufles beaucoup trop grandes pour elle. Aussi les perdit-elle lorsqu'elle eut à se sauver devant une file de voitures ; les voitures passées, elle chercha après ses chaussures ; un méchant gamin s'enfuyait emportant en riant l'une des pantoufles.",
-          "valide": false,
+          "valide": true,
           "activites": {
             "lecture": {
               "actif": true,
-              "vitesse": null,
-              "groupes": [],
-              "groupesDemandes": false
+              "vitesse": 60,
+              "groupes": [
+                "Il faisait effroyablement froid ;",
+                "il neigeait depuis le matin ;",
+                "il faisait déjà sombre ;",
+                "le soir approchait,",
+                "le soir du dernier jour de l'année.",
+                "Au milieu des rafales,",
+                "par ce froid glacial,",
+                "une pauvre petite fille marchait dans la rue :",
+                "elle n'avait rien sur la tête,",
+                "elle était pieds nus.",
+                "Lorsqu'elle était sortie de chez elle le matin,",
+                "elle avait eu de vieilles pantoufles",
+                "beaucoup trop grandes pour elle.",
+                "Aussi les perdit-elle lorsqu'elle eut à se sauver",
+                "devant une file de voitures ;",
+                "les voitures passées,",
+                "elle chercha après ses chaussures ;",
+                "un méchant gamin s'enfuyait",
+                "emportant en riant l'une des pantoufles."
+              ],
+              "groupesDemandes": true
             },
             "dictee": {
               "actif": true,
-              "mots": []
+              "mots": [
+                {
+                  "mot": "il faisait",
+                  "phrase": "Il faisait effroyablement froid."
+                },
+                {
+                  "mot": "une pauvre petite fille",
+                  "phrase": "Une pauvre petite fille marchait dans la rue."
+                },
+                {
+                  "mot": "elle avait",
+                  "phrase": "Elle avait eu de vieilles pantoufles."
+                },
+                {
+                  "mot": "trop",
+                  "phrase": "De vieilles pantoufles trop grandes pour elle."
+                },
+                {
+                  "mot": "elle chercha",
+                  "phrase": "Elle chercha après ses chaussures."
+                },
+                {
+                  "mot": "un méchant",
+                  "phrase": "Un méchant gamin s'enfuyait."
+                }
+              ]
             },
             "comprehension": {
               "actif": true,
-              "questions": []
+              "questions": [
+                {
+                  "question": "Quel temps fait-il dehors ?",
+                  "choix": [
+                    "Il fait très froid",
+                    "Il y a du soleil",
+                    "Il pleut beaucoup"
+                  ],
+                  "bonne": 0,
+                  "indice": "Regarde le tout début du texte.",
+                  "extrait": "Il faisait effroyablement froid ; il neigeait depuis le matin ;"
+                },
+                {
+                  "question": "Que signifie le mot « glacial » dans le texte ?",
+                  "choix": [
+                    "Très froid",
+                    "Très venteux",
+                    "Très sombre"
+                  ],
+                  "bonne": 0,
+                  "indice": "Ce mot décrit le froid ressenti par la petite fille.",
+                  "extrait": "Au milieu des rafales, par ce froid glacial, une pauvre petite fille marchait dans la rue"
+                },
+                {
+                  "question": "Comment la petite fille est-elle habillée aux pieds ?",
+                  "choix": [
+                    "Elle est pieds nus",
+                    "Elle a des bottes",
+                    "Elle a des chaussettes"
+                  ],
+                  "bonne": 0,
+                  "indice": "Cherche la phrase qui parle de sa tête et de ses pieds.",
+                  "extrait": "elle n'avait rien sur la tête, elle était pieds nus."
+                },
+                {
+                  "question": "Pourquoi a-t-elle perdu ses pantoufles ?",
+                  "choix": [
+                    "Elles étaient trop grandes",
+                    "Elles étaient trouées",
+                    "Elles étaient trop petites"
+                  ],
+                  "bonne": 0,
+                  "indice": "Relis le passage où elle sort de chez elle.",
+                  "extrait": "elle avait eu de vieilles pantoufles beaucoup trop grandes pour elle."
+                },
+                {
+                  "question": "Pourquoi la petite fille est-elle triste à la fin ?",
+                  "choix": [
+                    "Un garçon a volé sa chaussure",
+                    "Elle a perdu son chemin",
+                    "Elle a peur des voitures"
+                  ],
+                  "bonne": 0,
+                  "indice": "Regarde ce que fait le gamin à la fin du texte.",
+                  "extrait": "un méchant gamin s'enfuyait emportant en riant l'une des pantoufles."
+                }
+              ]
             },
             "motsMeles": {
               "actif": true,
-              "mots": [],
-              "directions": null
+              "mots": [
+                "froid",
+                "neigeait",
+                "petite",
+                "pantoufles",
+                "glacial",
+                "marchait",
+                "perdit",
+                "chercha",
+                "méchant",
+                "riant"
+              ],
+              "directions": "diagonales"
             },
             "maze": {
               "actif": true,
-              "trous": []
+              "trous": [
+                {
+                  "index": 5,
+                  "choix": [
+                    "neigeait",
+                    "pleuvait",
+                    "ventait"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "index": 14,
+                  "choix": [
+                    "soir",
+                    "midi",
+                    "matin"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "index": 20,
+                  "choix": [
+                    "jour",
+                    "mois",
+                    "temps"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "index": 26,
+                  "choix": [
+                    "rafales",
+                    "vagues",
+                    "nuages"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "index": 34,
+                  "choix": [
+                    "fille",
+                    "femme",
+                    "mère"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "index": 41,
+                  "choix": [
+                    "rien",
+                    "tout",
+                    "quelque"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "index": 48,
+                  "choix": [
+                    "nus",
+                    "chauds",
+                    "sales"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "index": 56,
+                  "choix": [
+                    "matin",
+                    "soir",
+                    "midi"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "index": 62,
+                  "choix": [
+                    "pantoufles",
+                    "vestes",
+                    "robes"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "index": 72,
+                  "choix": [
+                    "eut",
+                    "fit",
+                    "fut"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "index": 76,
+                  "choix": [
+                    "devant",
+                    "sous",
+                    "avec"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "index": 83,
+                  "choix": [
+                    "passées",
+                    "arrêtées",
+                    "cassées"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "index": 90,
+                  "choix": [
+                    "méchant",
+                    "gentil",
+                    "petit"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "index": 98,
+                  "choix": [
+                    "pantoufles",
+                    "main",
+                    "veste"
+                  ],
+                  "bonne": 0
+                }
+              ]
             }
           }
         },
@@ -7415,52 +7458,50 @@
             },
             "maze": {
               "actif": true,
-              "trous": [],
-              "mode": "phrases",
-              "phrases": [
+              "trous": [
                 {
-                  "phrase": "Sara mange une ___ au chorizo.",
+                  "index": 6,
                   "bonne": 0,
                   "choix": [
-                    "pizza",
-                    "crèche",
-                    "visite"
+                    "chorizo",
+                    "chorizos",
+                    "chorizée"
                   ]
                 },
                 {
-                  "phrase": "Le petit du zèbre joue dans le ___.",
+                  "index": 14,
                   "bonne": 0,
                   "choix": [
                     "zoo",
-                    "vase",
-                    "chorizo"
+                    "zèbre",
+                    "zéro"
                   ]
                 },
                 {
-                  "phrase": "Zabou sème la ___ à la crèche.",
+                  "index": 20,
                   "bonne": 0,
                   "choix": [
                     "zizanie",
-                    "pizza",
-                    "visite"
+                    "zizanies",
+                    "zéro"
                   ]
                 },
                 {
-                  "phrase": "Lisa réalise une visite au ___.",
+                  "index": 27,
                   "bonne": 0,
                   "choix": [
-                    "musée",
-                    "chorizo",
-                    "vase"
+                    "visite",
+                    "visites",
+                    "visiter"
                   ]
                 },
                 {
-                  "phrase": "Les roses sont dans le ___ bleu.",
+                  "index": 35,
                   "bonne": 0,
                   "choix": [
                     "vase",
-                    "chorizo",
-                    "zèbre"
+                    "vases",
+                    "rose"
                   ]
                 }
               ]
@@ -7591,52 +7632,50 @@
             },
             "maze": {
               "actif": true,
-              "trous": [],
-              "mode": "phrases",
-              "phrases": [
+              "trous": [
                 {
-                  "phrase": "Kali joue de la ___ avec Guillem.",
+                  "index": 6,
                   "bonne": 0,
                   "choix": [
-                    "guitare",
-                    "carottes",
-                    "figues"
-                  ]
-                },
-                {
-                  "phrase": "Le guide chasse le ___ qui attaque le koala.",
-                  "bonne": 0,
-                  "choix": [
-                    "crocodile",
-                    "guidon",
-                    "karaté"
-                  ]
-                },
-                {
-                  "phrase": "Dans le dojo, je pratique le ___.",
-                  "bonne": 0,
-                  "choix": [
-                    "karaté",
-                    "koala",
-                    "guide"
-                  ]
-                },
-                {
-                  "phrase": "Le cochon mange des ___ et des figues.",
-                  "bonne": 0,
-                  "choix": [
-                    "carottes",
+                    "Guillem",
                     "guitare",
                     "koala"
                   ]
                 },
                 {
-                  "phrase": "Guy répare le ___ de son vélo.",
+                  "index": 15,
                   "bonne": 0,
                   "choix": [
-                    "guidon",
-                    "crocodile",
-                    "karaté"
+                    "koala",
+                    "guitare",
+                    "dojo"
+                  ]
+                },
+                {
+                  "index": 19,
+                  "bonne": 0,
+                  "choix": [
+                    "karaté",
+                    "carotte",
+                    "crocodile"
+                  ]
+                },
+                {
+                  "index": 27,
+                  "bonne": 0,
+                  "choix": [
+                    "mange",
+                    "mangent",
+                    "manges"
+                  ]
+                },
+                {
+                  "index": 34,
+                  "bonne": 0,
+                  "choix": [
+                    "doit",
+                    "doivent",
+                    "dois"
                   ]
                 }
               ]
@@ -7771,61 +7810,59 @@
             },
             "maze": {
               "actif": true,
-              "trous": [],
-              "mode": "phrases",
-              "phrases": [
+              "trous": [
                 {
-                  "phrase": "Soline porte un pantalon ___.",
+                  "index": 7,
                   "bonne": 0,
                   "choix": [
-                    "marron",
-                    "blanche",
-                    "insouciant"
+                    "chemise",
+                    "chemises",
+                    "chemin"
                   ]
                 },
                 {
-                  "phrase": "Les enfants font des ___ dans le jardin.",
+                  "index": 13,
                   "bonne": 0,
                   "choix": [
                     "rondes",
-                    "pintades",
-                    "dindons"
+                    "ronde",
+                    "rond"
                   ]
                 },
                 {
-                  "phrase": "Mon oncle chante dans le ___.",
+                  "index": 20,
                   "bonne": 0,
                   "choix": [
-                    "salon",
-                    "chaton",
+                    "oncle",
+                    "oncles",
+                    "ongle"
+                  ]
+                },
+                {
+                  "index": 28,
+                  "bonne": 0,
+                  "choix": [
+                    "pintades",
+                    "pintade",
                     "pantalon"
                   ]
                 },
                 {
-                  "phrase": "Les pintades et les ___ sont dans la cour.",
+                  "index": 35,
                   "bonne": 0,
                   "choix": [
-                    "dindons",
-                    "pantalon",
-                    "serpent"
+                    "cour",
+                    "cours",
+                    "court"
                   ]
                 },
                 {
-                  "phrase": "Le serpent rampe le long du ___.",
+                  "index": 42,
                   "bonne": 0,
                   "choix": [
                     "chemin",
-                    "chaton",
-                    "pantalon"
-                  ]
-                },
-                {
-                  "phrase": "Le serpent veut attaquer le ___.",
-                  "bonne": 0,
-                  "choix": [
-                    "chaton",
-                    "pantalon",
-                    "salon"
+                    "chemise",
+                    "chemins"
                   ]
                 }
               ]
@@ -7964,61 +8001,68 @@
             },
             "maze": {
               "actif": true,
-              "trous": [],
-              "mode": "phrases",
-              "phrases": [
+              "trous": [
                 {
-                  "phrase": "Argo navigue sur un ___ qui prend l’eau.",
+                  "index": 7,
                   "bonne": 0,
                   "choix": [
-                    "bateau",
-                    "marteau",
-                    "drapeau"
+                    "Argo",
+                    "arbre",
+                    "armoire"
                   ]
                 },
                 {
-                  "phrase": "Le pirate accroche un ___ pour être vu.",
+                  "index": 14,
                   "bonne": 0,
                   "choix": [
                     "drapeau",
-                    "couteau",
-                    "marteau"
+                    "drapeaux",
+                    "drapée"
                   ]
                 },
                 {
-                  "phrase": "Il prend son couteau et un ___.",
+                  "index": 21,
                   "bonne": 0,
                   "choix": [
                     "marteau",
-                    "paquebot",
-                    "cargo"
+                    "gâteau",
+                    "bateau"
                   ]
                 },
                 {
-                  "phrase": "Il monte en haut de son ___.",
+                  "index": 26,
                   "bonne": 0,
                   "choix": [
-                    "cargo",
-                    "couteau",
-                    "drapeau"
+                    "haut",
+                    "haute",
+                    "hauts"
                   ]
                 },
                 {
-                  "phrase": "Il espère qu’un ___ verra son drapeau.",
+                  "index": 34,
                   "bonne": 0,
                   "choix": [
-                    "paquebot",
-                    "marteau",
-                    "couteau"
+                    "verra",
+                    "voient",
+                    "verront"
                   ]
                 },
                 {
-                  "phrase": "Le drapeau conseille de prendre son ___ plutôt que le bateau.",
+                  "index": 42,
+                  "bonne": 0,
+                  "choix": [
+                    "gros",
+                    "grande",
+                    "grosse"
+                  ]
+                },
+                {
+                  "index": 49,
                   "bonne": 0,
                   "choix": [
                     "auto",
-                    "marteau",
-                    "couteau"
+                    "autos",
+                    "autre"
                   ]
                 }
               ]
@@ -8157,61 +8201,59 @@
             },
             "maze": {
               "actif": true,
-              "trous": [],
-              "mode": "phrases",
-              "phrases": [
+              "trous": [
                 {
-                  "phrase": "Simon met son pantalon et son ___.",
+                  "index": 7,
                   "bonne": 0,
                   "choix": [
-                    "veston",
-                    "poil",
-                    "chaud"
+                    "pantalon",
+                    "pantalons",
+                    "pintades"
                   ]
                 },
                 {
-                  "phrase": "Chaque matin, Simon nourrit les ___.",
+                  "index": 13,
                   "bonne": 0,
                   "choix": [
-                    "lapins",
-                    "veston",
-                    "pantalon"
+                    "nourrir",
+                    "nourris",
+                    "nourrit"
                   ]
                 },
                 {
-                  "phrase": "Il découvre quatorze petits ___.",
+                  "index": 22,
+                  "bonne": 0,
+                  "choix": [
+                    "découvre",
+                    "découvrent",
+                    "découvres"
+                  ]
+                },
+                {
+                  "index": 26,
                   "bonne": 0,
                   "choix": [
                     "lapereaux",
-                    "pantalon",
-                    "veston"
+                    "lapereau",
+                    "lapine"
                   ]
                 },
                 {
-                  "phrase": "Les petits se serrent contre leur ___.",
+                  "index": 35,
                   "bonne": 0,
                   "choix": [
-                    "maman",
-                    "veston",
-                    "pantalon"
+                    "vont",
+                    "va",
+                    "vais"
                   ]
                 },
                 {
-                  "phrase": "Ils restent au ___ car ils n’ont pas de poil.",
+                  "index": 41,
                   "bonne": 0,
                   "choix": [
-                    "chaud",
-                    "veston",
-                    "pantalon"
-                  ]
-                },
-                {
-                  "phrase": "Les lapereaux n’ont pas encore de ___.",
-                  "bonne": 0,
-                  "choix": [
-                    "poil",
-                    "veston",
-                    "pantalon"
+                    "car",
+                    "chez",
+                    "avec"
                   ]
                 }
               ]
@@ -8222,5 +8264,5 @@
     }
   ],
   "corpusVersion": 4,
-  "publieLe": "2026-11-20T12:48:09.427Z"
+  "publieLe": "2026-11-23T05:23:30.879Z"
 }
