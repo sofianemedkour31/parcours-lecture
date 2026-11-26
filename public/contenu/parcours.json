@@ -3728,30 +3728,226 @@
           "id": "p2-texte-03",
           "titre": "Dame hiver (1)",
           "texte": "Une veuve avait deux filles. L'une était belle et travailleuse. L'autre était laide et paresseuse. Mais comme cette dernière était sa vraie fille, la mère la préférait. Et de très loin. Quant à la fille qui était belle et travailleuse, il lui fallait tout faire : elle était la Cendrillon de la maison. Elle devait chaque jour aller sur la grande-route s'asseoir près du puits et filer, filer tant et tant que les doigts lui en saignaient.",
-          "valide": false,
+          "valide": true,
           "activites": {
             "lecture": {
               "actif": true,
-              "vitesse": null,
-              "groupes": [],
-              "groupesDemandes": false
+              "vitesse": 60,
+              "groupes": [
+                "Une veuve avait deux filles.",
+                "L'une était belle et travailleuse.",
+                "L'autre était laide et paresseuse.",
+                "Mais comme cette dernière était sa vraie fille,",
+                "la mère la préférait.",
+                "Et de très loin.",
+                "Quant à la fille qui",
+                "était belle et travailleuse,",
+                "il lui fallait tout faire :",
+                "elle était la Cendrillon de la maison.",
+                "Elle devait chaque jour aller sur la grande-route",
+                "s'asseoir près du puits",
+                "et filer, filer tant et tant",
+                "que les doigts lui en saignaient."
+              ],
+              "groupesDemandes": true
             },
             "dictee": {
               "actif": true,
-              "mots": []
+              "mots": [
+                {
+                  "mot": "une veuve",
+                  "phrase": "Une veuve avait deux filles."
+                },
+                {
+                  "mot": "deux filles",
+                  "phrase": "Une veuve avait deux filles."
+                },
+                {
+                  "mot": "belle",
+                  "phrase": "L'une était belle et travailleuse."
+                },
+                {
+                  "mot": "paresseuse",
+                  "phrase": "L'autre était laide et paresseuse."
+                },
+                {
+                  "mot": "filer",
+                  "phrase": "filer, filer tant et tant"
+                },
+                {
+                  "mot": "les doigts lui en saignaient",
+                  "phrase": "que les doigts lui en saignaient."
+                }
+              ]
             },
             "comprehension": {
               "actif": true,
-              "questions": []
+              "questions": [
+                {
+                  "question": "Combien de filles la veuve avait-elle ?",
+                  "choix": [
+                    "Deux filles",
+                    "Une seule fille",
+                    "Trois filles"
+                  ],
+                  "bonne": 0,
+                  "indice": "Regarde le début du texte.",
+                  "extrait": "Une veuve avait deux filles."
+                },
+                {
+                  "question": "Comment est la deuxième fille ?",
+                  "choix": [
+                    "Laide et paresseuse",
+                    "Belle et gentille",
+                    "Petite et travailleuse"
+                  ],
+                  "bonne": 0,
+                  "indice": "Relis la phrase qui parle de l'autre fille.",
+                  "extrait": "L'autre était laide et paresseuse."
+                },
+                {
+                  "question": "Pourquoi la mère aime-t-elle plus la deuxième fille ?",
+                  "choix": [
+                    "C'est son enfant biologique",
+                    "Elle est très travailleuse",
+                    "Elle est très belle"
+                  ],
+                  "bonne": 0,
+                  "indice": "Cherche le mot 'vraie fille'.",
+                  "extrait": "Mais comme cette dernière était sa vraie fille, la mère la préférait."
+                },
+                {
+                  "question": "Que signifie être la 'Cendrillon de la maison' ?",
+                  "choix": [
+                    "Faire tout le travail",
+                    "Porter une belle robe",
+                    "Aller à un bal"
+                  ],
+                  "bonne": 0,
+                  "indice": "Regarde ce que la fille doit faire juste avant.",
+                  "extrait": "Quant à la fille qui était belle et travailleuse, il lui fallait tout faire : elle était la Cendrillon de la maison."
+                },
+                {
+                  "question": "Où la fille doit-elle s'asseoir pour travailler ?",
+                  "choix": [
+                    "Près du puits",
+                    "Dans sa chambre",
+                    "Sous un arbre"
+                  ],
+                  "bonne": 0,
+                  "indice": "Cherche le lieu sur la grande-route.",
+                  "extrait": "Elle devait chaque jour aller sur la grande-route s'asseoir près du puits et filer"
+                }
+              ]
             },
             "motsMeles": {
               "actif": true,
-              "mots": [],
-              "directions": null
+              "mots": [
+                "veuve",
+                "filles",
+                "belle",
+                "paresseuse",
+                "mère",
+                "préférait",
+                "Cendrillon",
+                "filer"
+              ],
+              "directions": "simple"
             },
             "maze": {
               "actif": true,
-              "trous": []
+              "trous": [
+                {
+                  "index": 7,
+                  "choix": [
+                    "belle",
+                    "grande",
+                    "triste"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "index": 14,
+                  "choix": [
+                    "paresseuse",
+                    "calme",
+                    "forte"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "index": 21,
+                  "choix": [
+                    "vraie",
+                    "petite",
+                    "seule"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "index": 26,
+                  "choix": [
+                    "préférait",
+                    "cherchait",
+                    "regardait"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "index": 34,
+                  "choix": [
+                    "fille",
+                    "femme",
+                    "mère"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "index": 42,
+                  "choix": [
+                    "fallait",
+                    "plaisait",
+                    "semblait"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "index": 48,
+                  "choix": [
+                    "Cendrillon",
+                    "maîtresse",
+                    "reine"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "index": 55,
+                  "choix": [
+                    "jour",
+                    "mois",
+                    "soir"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "index": 63,
+                  "choix": [
+                    "puits",
+                    "pont",
+                    "mur"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "index": 69,
+                  "choix": [
+                    "tant",
+                    "plus",
+                    "trop"
+                  ],
+                  "bonne": 0
+                }
+              ]
             }
           }
         },
@@ -8264,5 +8460,5 @@
     }
   ],
   "corpusVersion": 4,
-  "publieLe": "2026-11-26T12:12:51.508Z"
+  "publieLe": "2026-11-26T12:18:49.450Z"
 }
