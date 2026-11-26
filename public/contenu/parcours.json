@@ -434,7 +434,7 @@
           "id": "p1-texte-03",
           "titre": "Le Petit Poucet",
           "texte": "Le Bûcheron se mit à couper du bois et ses enfants à ramasser les broutilles pour faire des fagots. Le père et la mère, les voyant occupés à travailler, s'éloignèrent d'eux insensiblement, puis s'enfuirent tout à coup par un petit sentier détourné. Lorsque ces enfants se virent seuls, ils se mirent à crier.",
-          "valide": false,
+          "valide": true,
           "activites": {
             "lecture": {
               "actif": true,
@@ -465,11 +465,11 @@
                   "phrase": "les voyant occupés à travailler."
                 },
                 {
-                  "mot": "s'éloignèrent",
+                  "mot": "insensiblement",
                   "phrase": "s'éloignèrent d'eux insensiblement."
                 },
                 {
-                  "mot": "s'enfuirent",
+                  "mot": "puis",
                   "phrase": "puis s'enfuirent tout à coup."
                 },
                 {
@@ -477,7 +477,7 @@
                   "phrase": "par un petit sentier détourné."
                 },
                 {
-                  "mot": "seuls",
+                  "mot": "ces enfants",
                   "phrase": "lorsque ces enfants se virent seuls."
                 }
               ]
@@ -4489,58 +4489,58 @@
               "questions": [
                 {
                   "question": "Quel temps fait-il dehors ?",
+                  "indice": "Regarde le tout début du texte.",
+                  "extrait": "Il faisait effroyablement froid ; il neigeait depuis le matin ;",
+                  "bonne": 0,
                   "choix": [
                     "Il fait très froid",
                     "Il y a du soleil",
                     "Il pleut beaucoup"
-                  ],
-                  "bonne": 0,
-                  "indice": "Regarde le tout début du texte.",
-                  "extrait": "Il faisait effroyablement froid ; il neigeait depuis le matin ;"
+                  ]
                 },
                 {
                   "question": "Que signifie le mot « glacial » dans le texte ?",
+                  "indice": "Ce mot décrit le froid ressenti par la petite fille.",
+                  "extrait": "Au milieu des rafales, par ce froid glacial, une pauvre petite fille marchait dans la rue",
+                  "bonne": 0,
                   "choix": [
                     "Très froid",
                     "Très venteux",
                     "Très sombre"
-                  ],
-                  "bonne": 0,
-                  "indice": "Ce mot décrit le froid ressenti par la petite fille.",
-                  "extrait": "Au milieu des rafales, par ce froid glacial, une pauvre petite fille marchait dans la rue"
+                  ]
                 },
                 {
                   "question": "Comment la petite fille est-elle habillée aux pieds ?",
+                  "indice": "Cherche la phrase qui parle de sa tête et de ses pieds.",
+                  "extrait": "elle n'avait rien sur la tête, elle était pieds nus.",
+                  "bonne": 0,
                   "choix": [
                     "Elle est pieds nus",
                     "Elle a des bottes",
                     "Elle a des chaussettes"
-                  ],
-                  "bonne": 0,
-                  "indice": "Cherche la phrase qui parle de sa tête et de ses pieds.",
-                  "extrait": "elle n'avait rien sur la tête, elle était pieds nus."
+                  ]
                 },
                 {
                   "question": "Pourquoi a-t-elle perdu ses pantoufles ?",
+                  "indice": "Relis le passage où elle sort de chez elle.",
+                  "extrait": "elle avait eu de vieilles pantoufles beaucoup trop grandes pour elle.",
+                  "bonne": 0,
                   "choix": [
                     "Elles étaient trop grandes",
                     "Elles étaient trouées",
                     "Elles étaient trop petites"
-                  ],
-                  "bonne": 0,
-                  "indice": "Relis le passage où elle sort de chez elle.",
-                  "extrait": "elle avait eu de vieilles pantoufles beaucoup trop grandes pour elle."
+                  ]
                 },
                 {
                   "question": "Pourquoi la petite fille est-elle triste à la fin ?",
+                  "indice": "Regarde ce que fait le gamin à la fin du texte.",
+                  "extrait": "un méchant gamin s'enfuyait emportant en riant l'une des pantoufles.",
+                  "bonne": 0,
                   "choix": [
                     "Un garçon a volé sa chaussure",
                     "Elle a perdu son chemin",
                     "Elle a peur des voitures"
-                  ],
-                  "bonne": 0,
-                  "indice": "Regarde ce que fait le gamin à la fin du texte.",
-                  "extrait": "un méchant gamin s'enfuyait emportant en riant l'une des pantoufles."
+                  ]
                 }
               ]
             },
@@ -4565,129 +4565,129 @@
               "trous": [
                 {
                   "index": 5,
+                  "bonne": 0,
                   "choix": [
                     "neigeait",
                     "pleuvait",
                     "ventait"
-                  ],
-                  "bonne": 0
+                  ]
                 },
                 {
                   "index": 14,
+                  "bonne": 0,
                   "choix": [
                     "soir",
                     "midi",
                     "matin"
-                  ],
-                  "bonne": 0
+                  ]
                 },
                 {
                   "index": 20,
+                  "bonne": 0,
                   "choix": [
                     "jour",
                     "mois",
                     "temps"
-                  ],
-                  "bonne": 0
+                  ]
                 },
                 {
                   "index": 26,
+                  "bonne": 0,
                   "choix": [
                     "rafales",
                     "vagues",
                     "nuages"
-                  ],
-                  "bonne": 0
+                  ]
                 },
                 {
                   "index": 34,
+                  "bonne": 0,
                   "choix": [
                     "fille",
                     "femme",
                     "mère"
-                  ],
-                  "bonne": 0
+                  ]
                 },
                 {
                   "index": 41,
+                  "bonne": 0,
                   "choix": [
                     "rien",
                     "tout",
                     "quelque"
-                  ],
-                  "bonne": 0
+                  ]
                 },
                 {
                   "index": 48,
+                  "bonne": 0,
                   "choix": [
                     "nus",
                     "chauds",
                     "sales"
-                  ],
-                  "bonne": 0
+                  ]
                 },
                 {
                   "index": 56,
+                  "bonne": 0,
                   "choix": [
                     "matin",
                     "soir",
                     "midi"
-                  ],
-                  "bonne": 0
+                  ]
                 },
                 {
                   "index": 62,
+                  "bonne": 0,
                   "choix": [
                     "pantoufles",
                     "vestes",
                     "robes"
-                  ],
-                  "bonne": 0
+                  ]
                 },
                 {
                   "index": 72,
+                  "bonne": 0,
                   "choix": [
                     "eut",
                     "fit",
                     "fut"
-                  ],
-                  "bonne": 0
+                  ]
                 },
                 {
                   "index": 76,
+                  "bonne": 0,
                   "choix": [
                     "devant",
                     "sous",
                     "avec"
-                  ],
-                  "bonne": 0
+                  ]
                 },
                 {
                   "index": 83,
+                  "bonne": 0,
                   "choix": [
                     "passées",
                     "arrêtées",
                     "cassées"
-                  ],
-                  "bonne": 0
+                  ]
                 },
                 {
                   "index": 90,
+                  "bonne": 0,
                   "choix": [
                     "méchant",
                     "gentil",
                     "petit"
-                  ],
-                  "bonne": 0
+                  ]
                 },
                 {
                   "index": 98,
+                  "bonne": 0,
                   "choix": [
                     "pantoufles",
                     "main",
                     "veste"
-                  ],
-                  "bonne": 0
+                  ]
                 }
               ]
             }
@@ -8264,5 +8264,5 @@
     }
   ],
   "corpusVersion": 4,
-  "publieLe": "2026-11-23T05:23:30.879Z"
+  "publieLe": "2026-11-26T12:12:51.508Z"
 }
