@@ -108,6 +108,6 @@ src/lib/                 traitement du texte, génération de la grille
 }
 ```
 
-Les parcours 1 à 4 contiennent chacun les 15 textes de leur livret cycle 3. Le parcours NMD contient les sept supports du livret cycle 2. Les supports 1 et 2 conservent leurs listes de syllabes et de mots ; la compréhension y prend la forme de petites définitions. Les supports 3 à 7 reprennent les phrases et récits du livret avec des questions sur leur contenu. MAZE propose des phrases à trou dans les sept supports. Tous sont validés avec leurs cinq activités.
+Les 67 textes sont publiés et disposent chacun des cinq activités. Les parcours 1 à 4 contiennent chacun les 15 textes de leur livret cycle 3. Le parcours NMD contient les sept supports du livret cycle 2. Les supports 1 et 2 conservent leurs listes de syllabes et de mots ; la compréhension y prend la forme de petites définitions. Les supports 3 à 7 reprennent les phrases et récits du livret avec des questions sur leur contenu. MAZE propose des phrases à trou dans les sept supports. Tous sont validés avec leurs cinq activités.
 
 Pour les phrases à trou, `maze` utilise `mode: "phrases"` et un tableau `phrases` d'objets `{ "phrase": "La ___ tourne.", "choix": ["roue", "lune", "jupe"], "bonne": 0 }`. Les trois choix doivent figurer dans le support ; le premier est la bonne réponse avant le mélange affiché à l'élève.

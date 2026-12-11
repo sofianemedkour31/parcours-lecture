@@ -6,7 +6,7 @@ import { erreursTexte } from '../src/lib/validation.js';
 
 const corpus = JSON.parse(readFileSync(new URL('../public/contenu/parcours.json', import.meta.url), 'utf8'));
 
-test('les cinq parcours conservent leurs textes et les textes validés sont publiables', () => {
+test('les 67 textes ont chacun cinq activités jouables et sont visibles côté élève', () => {
   assert.deepEqual(corpus.parcours.map((p) => p.textes.length), [15, 15, 15, 15, 7]);
   assert.equal(corpus.parcours[4].nom, 'Parcours NMD');
   assert.deepEqual(corpus.parcours[4].textes.map((t) => t.titre.match(/support (\d+)/)?.[1]), ['1', '2', '3', '4', '5', '6', '7']);
@@ -20,8 +20,10 @@ test('les cinq parcours conservent leurs textes et les textes validés sont publ
   for (const p of corpus.parcours) for (const [index, t] of p.textes.entries()) {
     if (p.id !== 5) assert.equal(t.id, `p${p.id}-texte-${String(index + 1).padStart(2, '0')}`);
     assert.ok(t.titre && t.texte.length >= 100);
-    if (t.valide) assert.deepEqual(erreursTexte(t, p), []);
-    if (p.id === 5) assert.ok(Object.values(activitesDisponibles(t)).every(Boolean));
+    assert.equal(t.valide, true, t.id);
+    assert.deepEqual(erreursTexte(t, p), [], t.id);
+    const activites = Object.values(activitesDisponibles(t));
+    assert.deepEqual(activites, [true, true, true, true, true], t.id);
   }
 });
 

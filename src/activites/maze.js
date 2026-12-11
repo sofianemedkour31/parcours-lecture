@@ -79,7 +79,10 @@ export function monterMaze(zone, { texte, finir }) {
       el('h2', {}, 'Labyrinthe de lecture'),
       el('p', { class: 'consigne' }, parPhrases
         ? 'Lis chaque phrase et choisis le mot du support qui la complète.'
-        : 'Lis le texte. À chaque choix, touche le seul mot qui convient.')),
+        : 'Lis la phrase autour du trou et retrouve le mot du texte. Tu peux relire le texte original si besoin.')),
+    !parPhrases && el('details', { class: 'papier' },
+      el('summary', {}, 'Relire le texte original'),
+      String(texte.texte).split(/\n+/).map((ligne) => el('p', {}, ligne))),
     compteur,
     retour,
     papier);

@@ -22,7 +22,7 @@ export const ACTIVITES = [
   { cle: 'dictee', nom: 'Dictée', aide: 'Écoute les mots et écris-les.' },
   { cle: 'comprehension', nom: 'Comprendre', aide: 'Réponds aux questions sur le texte.' },
   { cle: 'motsMeles', nom: 'Mots mêlés', aide: 'Retrouve les mots cachés dans la grille.' },
-  { cle: 'maze', nom: 'Labyrinthe de lecture', aide: 'Choisis le seul mot qui convient dans le texte.' },
+  { cle: 'maze', nom: 'Labyrinthe de lecture', aide: 'Retrouve les mots du texte ou complète les phrases.' },
 ];
 
 export function couleurDe(parcours) {
